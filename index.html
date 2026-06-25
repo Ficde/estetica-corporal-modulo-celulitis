@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - MOD CELULITIS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo: Celulitis</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Etiopatología, diagnóstico de PEFE y protocolos cosméticos y mecánicos</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Definición de celulitis, causas, signos, diagnóstico, productos, tratamientos, gabinete, aparatología, objetivos, hábitos.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Errores en diagnóstico, elección incorrecta de productos, uso inadecuado de calor, mala anamnesis, mala selección de técnica, aparatología sin evaluación, contraindicaciones, hábitos incorrectos, protocolo incompleto, falta de registro.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Diagnóstico, elección de técnica, uso de calor, selección de productos, aparatología, ficha del paciente, hábitos, protocolo, errores profesionales, decisiones correctas.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Protocolos corporales, preparación de la cabina, higiene, aplicación de técnicas, uso de aparatología, control de intensidad, secuencia de trabajo, cuidados posteriores, contraindicaciones, registro de ficha.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            Object.values(audioFiles).forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'Celulitis',
+                    title: 'Definición de PEFE',
+                    instruction: 'Explica qué es la celulitis en estética corporal.',
+                    tutor: 'Es una alteración del tejido subcutáneo.',
+                    explanation: 'La celulitis es una alteración del tejido adiposo y conectivo con edema, fibrosis y trastornos circulatorios que producen piel de naranja.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['celul', 'adip', 'edem', 'fibros', 'circul', 'conect', 'alterac', 'piel'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'Etiopatología',
+                    title: 'Cambios en el tejido',
+                    instruction: 'Describe qué cambios produce la celulitis en el tejido corporal.',
+                    tutor: 'Hay aumento de grasa y alteración circulatoria.',
+                    explanation: 'La celulitis provoca aumento de adipocitos, edema, fibrosis y alteraciones en la microcirculación y matriz extracelular.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['adipocit', 'edem', 'fibros', 'circul', 'matriz', 'extracel', 'provoc', 'aument'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Signos clínicos',
+                    title: 'Manifestaciones de celulitis',
+                    instruction: 'Marca los signos que corresponden a celulitis.',
+                    items: [
+                        { text: 'Piel de naranja', correct: true },
+                        { text: 'Edema', correct: true },
+                        { text: 'Flacidez', correct: true },
+                        { text: 'Fractura', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Observa los cambios en la piel.',
+                    explanation: 'La celulitis se manifiesta con piel de naranja, edema y flacidez por alteración del tejido.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Localización',
+                    title: 'Zonas frecuentes',
+                    instruction: 'Indica en qué zonas aparece con mayor frecuencia la celulitis.',
+                    tutor: 'Aparece donde se acumula grasa.',
+                    explanation: 'La celulitis aparece principalmente en muslos, glúteos, abdomen, flancos y brazos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['musl', 'glut', 'abdom', 'flanc', 'braz', 'celul', 'aparec'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Definición clínica',
+                    title: 'Completar concepto',
+                    instruction: 'Completar la frase.<br><br>La celulitis es una alteración del tejido ______ y ______.',
+                    blanks: ['adiposo', 'conectivo'],
+                    tutor: 'Son tejidos del hipodermis.',
+                    explanation: 'La celulitis afecta el tejido adiposo y conectivo generando edema y fibrosis.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Diagnóstico',
+                    title: 'Observación del paciente',
+                    instruction: 'Explica cómo se realiza el diagnóstico estético de la celulitis.',
+                    tutor: 'Se observa al paciente de pie.',
+                    explanation: 'El diagnóstico se realiza observando la piel, palpando el tejido y registrando datos en la ficha del paciente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['observ', 'palp', 'fich', 'postur', 'piel', 'diagnost', 'realiz', 'dat'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Productos cosméticos',
+                    title: 'Tipos usados',
+                    instruction: 'Selecciona productos usados en celulitis.',
+                    items: [
+                        { text: 'Lipolíticos', correct: true },
+                        { text: 'Hidratantes', correct: true },
+                        { text: 'Microcirculatorios', correct: true },
+                        { text: 'Antibióticos', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Son cosméticos estéticos.',
+                    explanation: 'Los productos anticelulíticos pueden ser lipolíticos, hidratantes y estimulantes circulatorios.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Tratamiento',
+                    title: 'Objetivos',
+                    instruction: 'Explica los objetivos del tratamiento anticelulítico.',
+                    tutor: 'Se busca mejorar la circulación.',
+                    explanation: 'El tratamiento busca mejorar la circulación, reducir edema, estimular lipólisis y aumentar el tono muscular.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['circul', 'lipol', 'drenaj', 'ton', 'edem', 'trat', 'busc', 'muscul'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Procedimiento',
+                    title: 'Evaluación correcta',
+                    instruction: 'Marca afirmaciones correctas sobre diagnóstico.',
+                    items: [
+                        { text: 'El diagnóstico se realiza con el paciente de pie.', color: 'green' },
+                        { text: 'No es necesario observar la piel.', color: 'red' },
+                        { text: 'Se debe completar ficha del paciente.', color: 'green' },
+                        { text: 'Nunca se palpa el tejido.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El diagnóstico requiere observación completa.',
+                    explanation: 'El diagnóstico correcto incluye observación, palpación y registro en ficha.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Hábitos',
+                    title: 'Prevención',
+                    instruction: 'Explica qué hábitos ayudan a prevenir la celulitis.',
+                    tutor: 'Influyen alimentación y actividad.',
+                    explanation: 'La prevención incluye dieta equilibrada, ejercicio, buena circulación y evitar ropa ajustada.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['ejercic', 'diet', 'circul', 'liquid', 'retorn', 'preven', 'inclu', 'ajust'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'Error profesional',
+                    title: 'Diagnóstico incorrecto',
+                    instruction: 'Explica qué problema puede ocurrir si no se realiza un buen diagnóstico de celulitis.',
+                    tutor: 'Sin diagnóstico no se elige bien el tratamiento.',
+                    explanation: 'Un mal diagnóstico provoca elegir técnicas incorrectas y puede empeorar la celulitis o causar daño en el tejido.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['diagnost', 'tratam', 'fich', 'evalu', 'tecnic', 'da', 'empeor'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'Evaluación previa',
+                    title: 'Importancia de la anamnesis',
+                    instruction: 'Describe por qué es importante completar la ficha del paciente antes del tratamiento.',
+                    tutor: 'Se registran datos importantes.',
+                    explanation: 'La anamnesis permite conocer el estado de salud y evitar técnicas contraindicadas.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['anamnes', 'salud', 'contraindic', 'tratam', 'aparat', 'conoc', 'evit'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Errores frecuentes',
+                    title: 'Evaluación incorrecta',
+                    instruction: 'Marca errores en el diagnóstico estético.',
+                    items: [
+                        { text: 'No observar al paciente', correct: true },
+                        { text: 'No completar ficha', correct: true },
+                        { text: 'Elegir técnica sin evaluar', correct: true },
+                        { text: 'Registrar datos', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El diagnóstico debe ser completo.',
+                    explanation: 'No evaluar correctamente provoca errores en el tratamiento anticelulítico.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Uso de productos',
+                    title: 'Elección incorrecta',
+                    instruction: 'Explica qué puede pasar si se usa un producto inadecuado para celulitis.',
+                    tutor: 'No todos los productos sirven para todos.',
+                    explanation: 'El uso incorrecto de productos puede agravar edema o no producir resultados.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['cosmet', 'circul', 'lipol', 'edem', 'contraindic', 'result', 'product', 'us'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Evaluación previa',
+                    title: 'Completar concepto',
+                    instruction: 'Completar la frase.<br><br>Antes del tratamiento se debe realizar la ______ y completar la ______.',
+                    blanks: ['anamnesis', 'ficha'],
+                    tutor: 'Se hace antes de trabajar.',
+                    explanation: 'La anamnesis y ficha permiten elegir el tratamiento correcto.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Uso de calor',
+                    title: 'Contraindicaciones',
+                    instruction: 'Explica por qué no se debe usar calor en presencia de edema.',
+                    tutor: 'El calor aumenta la circulación.',
+                    explanation: 'El calor puede aumentar el edema y empeorar la alteración circulatoria.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['calor', 'edem', 'circul', 'contraindic', 'inflam', 'empeor'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Selección de técnica',
+                    title: 'Criterio profesional',
+                    instruction: 'Selecciona criterios correctos para elegir tratamiento.',
+                    items: [
+                        { text: 'Evaluar paciente', correct: true },
+                        { text: 'Leer ficha', correct: true },
+                        { text: 'Usar cualquier técnica', correct: false },
+                        { text: 'Ver contraindicaciones', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Primero se evalúa.',
+                    explanation: 'El tratamiento debe elegirse según evaluación y contraindicaciones.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Aparatología',
+                    title: 'Uso incorrecto',
+                    instruction: 'Explica el riesgo de usar aparatología sin evaluación previa.',
+                    tutor: 'No todos pueden usar equipos.',
+                    explanation: 'El uso sin evaluación puede causar lesiones o empeorar el problema estético.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['aparat', 'contraindic', 'diagnost', 'segur', 'pacien', 'lesion', 'evalu', 'estetic'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Procedimiento',
+                    title: 'Acciones correctas',
+                    instruction: 'Marca las afirmaciones correctas sobre el tratamiento anticelulítico.',
+                    items: [
+                        { text: 'Se debe evaluar al paciente antes.', color: 'green' },
+                        { text: 'Se puede aplicar cualquier técnica.', color: 'red' },
+                        { text: 'Se revisa la ficha clínica.', color: 'green' },
+                        { text: 'No importa el estado de salud.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Siempre se evalúa antes de tratar.',
+                    explanation: 'El tratamiento correcto requiere diagnóstico y control previo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Protocolo',
+                    title: 'Orden correcto',
+                    instruction: 'Explica por qué es importante seguir el protocolo en gabinete.',
+                    tutor: 'El orden evita errores.',
+                    explanation: 'El protocolo asegura seguridad, eficacia y mejores resultados en el tratamiento.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['protocol', 'higien', 'masaj', 'product', 'ord', 'segur', 'efic', 'result'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'Situación en gabinete',
+                    title: 'Diagnóstico incompleto',
+                    instruction: 'Una esteticista comienza el tratamiento sin observar al paciente de pie. Explica qué error está cometiendo.',
+                    tutor: 'La observación forma parte del diagnóstico.',
+                    explanation: 'No observar al paciente impide detectar celulitis, edema o alteraciones posturales antes del tratamiento.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['diagnost', 'observ', 'evalu', 'tratam', 'fich', 'imped', 'celul', 'edem'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Conducta profesional',
+                    title: 'Evaluación correcta',
+                    instruction: 'Marca las acciones correctas en la atención del paciente.',
+                    items: [
+                        { text: 'Completar ficha antes del tratamiento', color: 'green' },
+                        { text: 'Elegir técnica sin evaluar', color: 'red' },
+                        { text: 'Observar la piel and el tejido', color: 'green' },
+                        { text: 'Aplicar calor sin revisar edema', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Siempre se evalúa antes de trabajar.',
+                    explanation: 'El diagnóstico previo evita errores y contraindicaciones.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Caso práctico',
+                    title: 'Uso incorrecto de calor',
+                    instruction: 'Un paciente tiene edema y se aplica gel térmico. Explica por qué es incorrecto.',
+                    tutor: 'El calor aumenta la circulación.',
+                    explanation: 'El calor aumenta el edema y puede empeorar la alteración circulatoria.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['calor', 'edem', 'contraindic', 'circul', 'inflam', 'empeor'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Decisión correcta',
+                    title: 'Elección de tratamiento',
+                    instruction: 'Marca acciones correctas antes de aplicar tratamiento anticelulítico.',
+                    items: [
+                        { text: 'Realizar anamnesis', correct: true },
+                        { text: 'Observar piel', correct: true },
+                        { text: 'Aplicar sin evaluar', correct: false },
+                        { text: 'Revisar contraindicaciones', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Primero se evalúa.',
+                    explanation: 'El tratamiento debe elegirse según diagnóstico y estado del paciente.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Situación real',
+                    title: 'Uso incorrecto de aparatología',
+                    instruction: 'Una esteticista usa aparatología sin revisar la ficha. Explica el riesgo.',
+                    tutor: 'La ficha indica si se puede usar.',
+                    explanation: 'Usar aparatología sin evaluación puede provocar lesiones o empeorar el problema.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['aparat', 'fich', 'contraindic', 'segur', 'pacien', 'evalu', 'lesion', 'problem'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Conductas en gabinete',
+                    title: 'Procedimiento correcto',
+                    instruction: 'Marca las acciones correctas durante el tratamiento.',
+                    items: [
+                        { text: 'Revisar anamnesis', color: 'green' },
+                        { text: 'Aplicar técnica al azar', color: 'red' },
+                        { text: 'Elegir productos adecuados', color: 'green' },
+                        { text: 'Ignorar contraindicaciones', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'La elección debe ser profesional.',
+                    explanation: 'El tratamiento correcto requiere evaluación y selección adecuada.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Caso profesional',
+                    title: 'Falta de registro',
+                    instruction: 'Explica qué problema genera no anotar datos en la ficha del paciente.',
+                    tutor: 'Sin registro no hay control.',
+                    explanation: 'Sin ficha no se puede controlar la evolución ni elegir correctamente el tratamiento.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['fich', 'registr', 'seguim', 'tratam', 'control', 'evoluc', 'eleg'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Hábitos del paciente',
+                    title: 'Recomendaciones correctas',
+                    instruction: 'Marca recomendaciones correctas para celulitis.',
+                    items: [
+                        { text: 'Ejercicio', correct: true },
+                        { text: 'Dieta equilibrada', correct: true },
+                        { text: 'Ropa muy ajustada', correct: false },
+                        { text: 'Buena circulación', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Los hábitos influyen.',
+                    explanation: 'Los hábitos saludables ayudan a mejorar la circulación y reducir la celulitis.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Situación clínica',
+                    title: 'Diferenciar problema',
+                    instruction: 'Explica por qué es importante diferenciar celulitis de linfedema.',
+                    tutor: 'No se tratan igual.',
+                    explanation: 'Confundir celulitis con linfedema puede llevar a aplicar técnicas contraindicadas.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['diagnost', 'celul', 'linfedem', 'tratam', 'precauc', 'contraindic', 'tecnic'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Decisión profesional',
+                    title: 'Acciones correctas',
+                    instruction: 'Marca decisiones correctas en el tratamiento.',
+                    items: [
+                        { text: 'Evaluar antes de tratar', color: 'green' },
+                        { text: 'Usar cualquier técnica', color: 'red' },
+                        { text: 'Seguir protocolo', color: 'green' },
+                        { text: 'Ignorar síntomas', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'El protocolo guía el trabajo.',
+                    explanation: 'Seguir el protocolo evita errores y mejora resultados.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'Preparación del área de trabajo',
+                    title: 'Condiciones previas al tratamiento',
+                    items: [
+                        { text: 'Camilla limpia', correct: true },
+                        { text: 'Material descartable', correct: true },
+                        { text: 'Equipo sin revisar', correct: false },
+                        { text: 'Guantes', correct: true },
+                        { text: 'Toallas limpias', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    instruction: 'Selecciona los elementos necesarios antes de iniciar un procedimiento corporal.',
+                    tutor: 'Todo debe estar limpio y listo.',
+                    explanation: 'La preparación correcta del área garantiza higiene, seguridad y calidad en el tratamiento corporal.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Secuencia de trabajo',
+                    title: 'Orden del procedimiento',
+                    instruction: 'Describe el orden correcto para realizar un tratamiento corporal.',
+                    tutor: 'Siempre hay un orden.',
+                    explanation: 'Se debe evaluar al cliente, preparar la piel, aplicar la técnica indicada, controlar la intensidad, finalizar con producto adecuado y registrar el procedimiento realizado.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['secuenc', 'proced', 'control', 'evalu', 'prepar', 'tecnic', 'piel', 'registr', 'evit', 'error', 'mejor', 'efic', 'tratam'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'Control del procedimiento',
+                    title: 'Completar pasos',
+                    instruction: 'Completa el procedimiento correcto.<br><br>Antes del tratamiento se realiza la ______ del cliente, luego se prepara la ______, se aplica la ______ corporal y finalmente se realiza el ______ del resultado.',
+                    blanks: ['evaluación', 'piel', 'técnica', 'control'],
+                    tutor: 'Primero se observa, luego se actúa.',
+                    explanation: 'Todo tratamiento corporal requiere evaluación previa, aplicación correcta y control final.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Uso del equipo',
+                    title: 'Intensidad correcta',
+                    instruction: 'Indica si es correcto usar máxima intensidad sin evaluar al cliente.',
+                    items: [
+                        { text: 'Correcto', color: 'red' },
+                        { text: 'Incorrecto', color: 'green' },
+                        { text: 'Depende', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Siempre evaluar antes.',
+                    explanation: 'La intensidad debe ajustarse según el cliente para evitar lesiones.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Higiene del procedimiento',
+                    title: 'Normas básicas',
+                    instruction: 'Explica por qué es importante la higiene durante el tratamiento.',
+                    tutor: 'Protege a todos.',
+                    explanation: 'La higiene evita infecciones, protege al cliente, protege al profesional y asegura condiciones adecuadas para el trabajo corporal.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['higien', 'segur', 'cuid', 'evit', 'infecc', 'trabaj', 'proteg', 'profesion', 'norm', 'estetic'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Elementos del tratamiento',
+                    title: 'Material necesario',
+                    instruction: 'Marca los elementos utilizados en tratamientos corporales.',
+                    items: [
+                        { text: 'Gel conductor', correct: true },
+                        { text: 'Toallas', correct: true },
+                        { text: 'Alcohol', correct: true },
+                        { text: 'Crema corporal', correct: true },
+                        { text: 'Lapicera', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Solo lo necesario para el procedimiento.',
+                    explanation: 'El material correcto permite realizar el tratamiento de forma segura.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Control del cliente',
+                    title: 'Observación durante el tratamiento',
+                    instruction: 'Describe qué se debe controlar mientras se realiza el procedimiento.',
+                    tutor: 'Mirar siempre la piel.',
+                    explanation: 'Se debe observar la piel, la sensibilidad del cliente, la reacción al tratamiento y cualquier signo de molestia o irritación.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['observ', 'control', 'reacc', 'piel', 'sensibil', 'sign', 'molest', 'irrit', 'evit', 'tratam'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'Continuar el procedimiento',
+                    title: 'Reacción de la piel',
+                    instruction: 'Indica si es correcto continuar el tratamiento si la piel se irrita.',
+                    items: [
+                        { text: 'Correcto', color: 'red' },
+                        { text: 'Incorrecto', color: 'green' },
+                        { text: 'Depende', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Si hay irritación, detener.',
+                    explanation: 'Ante irritación se debe suspender el procedimiento para evitar daño.'
+                },
+                {
+                    type: 'text',
+                    badge: 'Registro del tratamiento',
+                    title: 'Ficha del cliente',
+                    instruction: 'Explica para qué sirve registrar el procedimiento realizado.',
+                    tutor: 'Todo se anota.',
+                    explanation: 'Permite llevar control del tratamiento, evaluar resultados, evitar errores y planificar sesiones futuras.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['registr', 'fich', 'control', 'evalu', 'error', 'planific', 'oblig', 'tratam', 'result', 'profesion'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'Finalización del procedimiento',
+                    title: 'Pasos finales',
+                    instruction: 'Selecciona las acciones correctas al terminar el tratamiento.',
+                    items: [
+                        { text: 'Limpiar la piel', correct: true },
+                        { text: 'Aplicar producto final', correct: true },
+                        { text: 'Anotar en ficha', correct: true },
+                        { text: 'Retirar material', correct: true },
+                        { text: 'Irse sin limpiar', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'Siempre cerrar el procedimiento.',
+                    explanation: 'Finalizar correctamente asegura higiene, control y continuidad del tratamiento.'
+                }
+            ]
+        };
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque de repaso.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                trafficAns = {};
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                let usedAnswers = [];
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisa tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>Sigamos adelante para aprender juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
